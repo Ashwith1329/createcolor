@@ -30,6 +30,8 @@
  */
 
 @theme inline {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", "Nunito", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -57,6 +59,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-paper: var(--paper);
+  --color-sun: var(--sun);
+  --color-bubblegum: var(--bubblegum);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-pop: var(--shadow-pop);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -73,26 +82,38 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  --background: oklch(0.978 0.016 305);
+  --foreground: oklch(0.27 0.07 285);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.27 0.07 285);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.27 0.07 285);
+  --primary: oklch(0.58 0.21 292);
+  --primary-foreground: oklch(0.99 0.005 300);
+  --secondary: oklch(0.93 0.05 200);
+  --secondary-foreground: oklch(0.3 0.07 230);
+  --muted: oklch(0.95 0.02 300);
+  --muted-foreground: oklch(0.48 0.05 285);
+  --accent: oklch(0.94 0.07 92);
+  --accent-foreground: oklch(0.32 0.07 70);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.99 0.005 300);
+  --border: oklch(0.9 0.03 300);
+  --input: oklch(0.88 0.035 300);
+  --ring: oklch(0.58 0.21 292);
+  /* The drawing paper stays white in both themes. */
+  --paper: oklch(1 0 0);
+  --sun: oklch(0.9 0.14 95);
+  --bubblegum: oklch(0.86 0.1 350);
+  --mint: oklch(0.9 0.09 165);
+  --sky: oklch(0.88 0.07 230);
+  --gradient-page:
+    radial-gradient(60rem 30rem at 0% 0%, color-mix(in oklab, var(--bubblegum) 45%, transparent), transparent 70%),
+    radial-gradient(50rem 30rem at 100% 10%, color-mix(in oklab, var(--sky) 55%, transparent), transparent 70%),
+    radial-gradient(50rem 30rem at 50% 100%, color-mix(in oklab, var(--sun) 35%, transparent), transparent 70%);
+  --shadow-soft: 0 10px 30px -14px color-mix(in oklab, var(--primary) 35%, transparent);
+  --shadow-pop: 0 18px 40px -16px color-mix(in oklab, var(--primary) 55%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -110,25 +131,34 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
+  --background: oklch(0.2 0.04 288);
+  --foreground: oklch(0.96 0.015 300);
+  --card: oklch(0.255 0.045 288);
+  --card-foreground: oklch(0.96 0.015 300);
+  --popover: oklch(0.255 0.045 288);
+  --popover-foreground: oklch(0.96 0.015 300);
+  --primary: oklch(0.74 0.15 295);
+  --primary-foreground: oklch(0.2 0.05 288);
+  --secondary: oklch(0.36 0.06 220);
+  --secondary-foreground: oklch(0.95 0.03 200);
+  --muted: oklch(0.3 0.04 288);
+  --muted-foreground: oklch(0.76 0.04 295);
+  --accent: oklch(0.38 0.06 80);
+  --accent-foreground: oklch(0.96 0.05 92);
+  --destructive: oklch(0.68 0.19 22);
+  --destructive-foreground: oklch(0.99 0.005 300);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.74 0.15 295);
+  --sun: oklch(0.6 0.12 90);
+  --bubblegum: oklch(0.5 0.13 350);
+  --mint: oklch(0.52 0.1 165);
+  --sky: oklch(0.48 0.1 240);
+  --gradient-page:
+    radial-gradient(60rem 30rem at 0% 0%, color-mix(in oklab, var(--bubblegum) 28%, transparent), transparent 70%),
+    radial-gradient(50rem 30rem at 100% 10%, color-mix(in oklab, var(--sky) 30%, transparent), transparent 70%);
+  --shadow-soft: 0 10px 30px -14px oklch(0 0 0 / 60%);
+  --shadow-pop: 0 18px 40px -16px oklch(0 0 0 / 70%);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -150,7 +180,52 @@
   }
 
   body {
+    min-height: 100vh;
     background-color: var(--color-background);
+    background-image: var(--gradient-page);
+    background-attachment: fixed;
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Printing: only the picture handed to printImage() goes on paper. */
+#print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  body > *:not(#print-root) {
+    display: none !important;
+  }
+
+  #print-root {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    background: white;
+  }
+
+  #print-root img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
   }
 }

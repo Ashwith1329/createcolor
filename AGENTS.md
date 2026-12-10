@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Colouring pixel logic (flood fill, line detection, sizing) lives in `src/lib/colouring/engine.ts` as pure functions with no DOM access. Why: it is the app's core rule and must stay unit-testable (`src/test/flood-fill.test.ts`).
+- A colouring page is two stacked canvases: a paint layer and an outline layer drawn above it; exports compose white paper, paint, outline in that order. Why: colours can never cover the outlines.
+- Canvas state and pointer handling live in `src/hooks/use-colouring-canvas.ts`; components only render controls. Why: one place owns history and drawing.
+- Built-in pages are listed in `src/lib/colouring/pages.ts`; the first entry is the homepage's featured page. Why: adding a page is one line.
+- Uploaded pages, saved artworks, custom colours and theme are kept in localStorage under `ccb.*` keys via `src/lib/colouring/storage.ts`, read only in effects. Why: no accounts, and SSR must not touch browser storage.

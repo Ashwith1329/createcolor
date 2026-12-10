@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<defs><clipPath id="b"><ellipse cx="470" cy="500" rx="280" ry="180"/></clipPath></defs>
+<rect width="1000" height="1000" fill="#fff"/>
+<g stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#fff">
+<path d="M0 880Q250 840 500 880T1000 880V1000H0Z"/>
+<path d="M150 870C110 790 200 750 150 660C215 720 225 810 195 870Z"/>
+<path d="M830 865C800 800 870 770 835 700C890 750 895 820 870 865Z"/>
+<path d="M710 500L910 350Q865 500 910 650Z"/>
+<path d="M370 345Q480 190 610 355Z"/>
+<path d="M420 660Q480 770 570 655Z"/>
+<ellipse cx="470" cy="500" rx="280" ry="180"/>
+<g clip-path="url(#b)" fill="none"><path d="M390 300Q340 500 390 700"/><path d="M510 300Q460 500 510 700"/><path d="M630 300Q580 500 630 700"/></g>
+<ellipse cx="470" cy="500" rx="280" ry="180" fill="none"/>
+<circle cx="285" cy="450" r="40"/><circle cx="277" cy="450" r="15" fill="#000"/>
+<path d="M205 545Q240 572 280 548" fill="none"/>
+<circle cx="130" cy="380" r="25"/><circle cx="95" cy="290" r="36"/><circle cx="150" cy="200" r="20"/>
+</g></svg>
